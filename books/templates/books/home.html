@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | BookNest{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container py-5">
+        <div class="row align-items-center">
+
+            <div class="col-md-8">
+
+                <span class="hero-label">
+                    YOUR ONLINE BOOKSTORE
+                </span>
+
+                <h1 class="display-4 fw-bold mt-3">
+                    Discover Your Next
+                    <span class="text-warning">
+                        Favourite Book
+                    </span>
+                </h1>
+
+                <p class="lead mt-3">
+                    Explore amazing books, discover new authors
+                    and start your next reading adventure.
+                </p>
+
+                <a href="{% url 'books:book_list' %}"
+                   class="btn btn-warning btn-lg mt-3">
+                    Explore Books
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="col-md-4 text-center d-none d-md-block">
+                <i class="bi bi-book-half hero-icon"></i>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="container my-5">
+
+    <h2 class="section-title">Browse Categories</h2>
+
+    <div class="row g-3 mt-2">
+
+        {% for genre in genres %}
+
+        <div class="col-6 col-md-3">
+
+            <a href="{% url 'books:book_list' %}?genre={{ genre.slug }}"
+               class="text-decoration-none">
+
+                <div class="category-card text-center p-4">
+
+                    <i class="bi bi-journal-bookmark fs-1"></i>
+
+                    <h5 class="mt-3">{{ genre.name }}</h5>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No categories available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- Featured Books -->
+<section class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center">
+
+        <h2 class="section-title">Featured Books</h2>
+
+        <a href="{% url 'books:book_list' %}"
+           class="btn btn-outline-dark">
+            View All
+        </a>
+
+    </div>
+
+    <div class="row g-4 mt-2">
+
+        {% for book in featured_books %}
+
+        <div class="col-6 col-md-4 col-lg-3">
+
+            {% include 'books/book_card.html' %}
+
+        </div>
+
+        {% empty %}
+
+        <p>No featured books available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- Latest Books -->
+<section class="container my-5">
+
+    <h2 class="section-title">Latest Arrivals</h2>
+
+    <div class="row g-4 mt-2">
+
+        {% for book in latest_books %}
+
+        <div class="col-6 col-md-4 col-lg-3">
+
+            {% include 'books/book_card.html' %}
+
+        </div>
+
+        {% empty %}
+
+        <p>No books available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- Bestsellers -->
+<section class="container my-5">
+
+    <h2 class="section-title">Bestsellers</h2>
+
+    <div class="row g-4 mt-2">
+
+        {% for book in bestseller_books %}
+
+        <div class="col-6 col-md-4 col-lg-3">
+
+            {% include 'books/book_card.html' %}
+
+        </div>
+
+        {% empty %}
+
+        <p>No bestseller books available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

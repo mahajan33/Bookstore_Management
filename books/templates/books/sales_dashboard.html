@@ -1,0 +1,575 @@
+{% extends 'base.html' %}
+
+{% block title %}Sales Dashboard | BookNest{% endblock %}
+
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<div class="container-fluid px-lg-5 my-5">
+
+    <!-- Dashboard Header -->
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+
+            <h2 class="section-title">
+
+                <i class="bi bi-speedometer2"></i>
+                Sales Dashboard
+
+            </h2>
+
+            <p class="text-muted">
+                BookNest Sales and Inventory Management
+            </p>
+
+        </div>
+
+        <div>
+
+            <a href="{% url 'books:export_sales_excel' %}"
+               class="btn btn-success">
+
+                <i class="bi bi-file-earmark-excel"></i>
+                Download Excel
+
+            </a>
+
+            <a href="{% url 'admin:index' %}"
+               class="btn btn-dark">
+
+                Admin Panel
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Dashboard Cards -->
+
+    <div class="row g-4">
+
+        <div class="col-md-4 col-lg-2">
+
+            <div class="dashboard-card">
+
+                <i class="bi bi-currency-rupee text-success"></i>
+
+                <p>Total Revenue</p>
+
+                <h3 class="text-success">
+                    ₹{{ total_revenue|floatformat:2 }}
+                </h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+
+            <div class="dashboard-card">
+
+                <i class="bi bi-cart-check text-primary"></i>
+
+                <p>Total Orders</p>
+
+                <h3>{{ total_orders }}</h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+
+            <div class="dashboard-card">
+
+                <i class="bi bi-people text-info"></i>
+
+                <p>Total Customers</p>
+
+                <h3>{{ total_customers }}</h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+
+            <div class="dashboard-card">
+
+                <i class="bi bi-book text-primary"></i>
+
+                <p>Total Books</p>
+
+                <h3>{{ total_books }}</h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+
+            <div class="dashboard-card">
+
+                <i class="bi bi-exclamation-triangle text-danger"></i>
+
+                <p>Low Stock Books</p>
+
+                <h3 class="text-danger">
+                    {{ low_stock_count }}
+                </h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+
+            <div class="dashboard-card">
+
+                <i class="bi bi-clock text-warning"></i>
+
+                <p>Pending Orders</p>
+
+                <h3>{{ pending_orders }}</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+
+    <div class="row g-4 mt-2">
+
+        <div class="col-lg-8">
+
+            <div class="dashboard-panel">
+
+                <h4 class="mb-4">
+                    Monthly Sales Revenue
+                </h4>
+
+                <div class="chart-container">
+
+                    <canvas id="salesChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="dashboard-panel">
+
+                <h4 class="mb-4">
+                    Order Status
+                </h4>
+
+                <div class="chart-container">
+
+                    <canvas id="orderChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Inventory and Best Selling Books -->
+
+    <div class="row g-4 mt-2">
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-panel">
+
+                <h4 class="text-danger mb-4">
+
+                    <i class="bi bi-exclamation-triangle"></i>
+                    Low Stock Alert
+
+                </h4>
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead class="table-dark">
+
+                            <tr>
+                                <th>Book</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for book in low_stock_books %}
+
+                            <tr>
+
+                                <td>{{ book.title }}</td>
+
+                                <td>{{ book.stock }}</td>
+
+                                <td>
+
+                                    {% if book.stock == 0 %}
+
+                                    <span class="badge bg-danger">
+                                        Out of Stock
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Low Stock
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {% if perms.books.change_book %}
+
+                                    <a href="{% url 'admin:books_book_change' book.id %}"
+                                       class="btn btn-outline-dark btn-sm">
+
+                                        Update
+
+                                    </a>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="4"
+                                    class="text-success text-center">
+
+                                    All active books have sufficient stock.
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Best Selling Books -->
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-panel">
+
+                <h4 class="mb-4">
+
+                    <i class="bi bi-trophy text-warning"></i>
+                    Best Selling Books
+
+                </h4>
+
+                <table class="table">
+
+                    <thead class="table-dark">
+
+                        <tr>
+                            <th>Rank</th>
+                            <th>Book Title</th>
+                            <th>Quantity Sold</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for book in best_selling_books %}
+
+                        <tr>
+
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>{{ book.book__title }}</td>
+
+                            <td>{{ book.total_sold }}</td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="3" class="text-center">
+
+                                No paid sales recorded yet.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Orders -->
+
+    <div class="dashboard-panel mt-4">
+
+        <h4 class="mb-4">
+
+            Recent Orders
+
+        </h4>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for order in recent_orders %}
+
+                    <tr>
+
+                        <td>{{ order.order_id }}</td>
+
+                        <td>{{ order.user.username }}</td>
+
+                        <td>
+                            {{ order.created_at|date:"d M Y" }}
+                        </td>
+
+                        <td>₹{{ order.total_amount }}</td>
+
+                        <td>
+
+                            {% if order.payment_status == 'paid' %}
+
+                            <span class="badge bg-success">
+                                Paid
+                            </span>
+
+                            {% else %}
+
+                            {{ order.get_payment_status_display }}
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ order.get_order_status_display }}
+                        </td>
+
+                        <td>
+
+                            {% if perms.books.change_order %}
+
+                            <a href="{% url 'admin:books_order_change' order.id %}"
+                               class="btn btn-dark btn-sm">
+
+                                Manage
+
+                            </a>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="7" class="text-center">
+
+                            No orders available.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Safe JSON Data -->
+
+{{ months|json_script:"months-data" }}
+{{ sales|json_script:"sales-data" }}
+{{ status_labels|json_script:"status-labels" }}
+{{ status_counts|json_script:"status-counts" }}
+
+<script>
+
+    const months = JSON.parse(
+        document.getElementById('months-data').textContent
+    );
+
+    const sales = JSON.parse(
+        document.getElementById('sales-data').textContent
+    );
+
+    const statusLabels = JSON.parse(
+        document.getElementById('status-labels').textContent
+    );
+
+    const statusCounts = JSON.parse(
+        document.getElementById('status-counts').textContent
+    );
+
+    // Monthly Sales Chart
+
+    new Chart(document.getElementById('salesChart'), {
+
+        type: 'bar',
+
+        data: {
+
+            labels: months,
+
+            datasets: [{
+
+                label: 'Sales Revenue (₹)',
+
+                data: sales,
+
+                backgroundColor: '#14213d',
+
+                borderRadius: 6
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true
+
+                }
+
+            }
+
+        }
+
+    });
+
+    // Order Status Chart
+
+    new Chart(document.getElementById('orderChart'), {
+
+        type: 'doughnut',
+
+        data: {
+
+            labels: statusLabels,
+
+            datasets: [{
+
+                data: statusCounts,
+
+                backgroundColor: [
+
+                    '#14213d',
+                    '#fca311',
+                    '#198754',
+                    '#0dcaf0',
+                    '#dc3545'
+
+                ]
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    position: 'bottom'
+
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+{% endblock %}

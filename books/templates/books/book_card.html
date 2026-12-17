@@ -1,0 +1,84 @@
+<div class="card book-card h-100">
+
+    <a href="{% url 'books:book_detail' book.slug %}">
+
+        {% if book.image %}
+
+            <img src="{{ book.image.url }}"
+                 class="card-img-top book-image"
+                 alt="{{ book.title }}">
+
+        {% else %}
+
+            <div class="book-placeholder">
+                <i class="bi bi-book"></i>
+            </div>
+
+        {% endif %}
+
+    </a>
+
+    <div class="card-body d-flex flex-column">
+
+        <small class="text-muted">
+            {{ book.genre.name }}
+        </small>
+
+        <h5 class="card-title mt-2">
+            {{ book.title }}
+        </h5>
+
+        <p class="text-muted small">
+            {{ book.author.name }}
+        </p>
+
+        <div class="mb-2">
+
+            <i class="bi bi-star-fill text-warning"></i>
+
+            {{ book.average_rating }}
+
+            <small class="text-muted">
+                ({{ book.total_reviews }})
+            </small>
+
+        </div>
+
+        <div class="mb-3">
+
+            <span class="book-price">
+                ₹{{ book.get_discount_price }}
+            </span>
+
+            {% if book.discount_price != None %}
+                <del class="text-muted small">
+                    ₹{{ book.price }}
+                </del>
+            {% endif %}
+
+        </div>
+
+        {% if book.stock > 0 %}
+
+            <small class="text-success mb-3">
+                In Stock
+            </small>
+
+        {% else %}
+
+            <small class="text-danger mb-3">
+                Out of Stock
+            </small>
+
+        {% endif %}
+
+        <a href="{% url 'books:book_detail' book.slug %}"
+           class="btn btn-dark w-100 mt-auto">
+
+            View Details
+
+        </a>
+
+    </div>
+
+</div>

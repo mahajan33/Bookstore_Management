@@ -1,0 +1,406 @@
+:root {
+    --primary: #14213d;
+    --accent: #fca311;
+    --background: #f7f8fc;
+}
+
+body {
+    background: var(--background);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Navbar */
+
+.main-navbar {
+    background: var(--primary);
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 27px;
+}
+
+.nav-link {
+    color: #ffffff !important;
+    margin: 0 8px;
+}
+
+.nav-link:hover {
+    color: var(--accent) !important;
+}
+
+/* Hero Section */
+
+.hero-section {
+    background: linear-gradient(120deg, #14213d, #304d80);
+    color: white;
+    padding: 45px 0;
+}
+
+.hero-label {
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.hero-icon {
+    font-size: 190px;
+    color: var(--accent);
+}
+
+.section-title {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Category Cards */
+
+.category-card {
+    background: white;
+    border-radius: 14px;
+    color: var(--primary);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    background: var(--primary);
+    color: white;
+}
+
+/* Book Cards */
+
+.book-card {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.book-image {
+    height: 260px;
+    object-fit: contain;
+    padding: 15px;
+    background: #eef0f5;
+}
+
+.book-placeholder {
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8edf5;
+    color: var(--primary);
+    font-size: 65px;
+}
+
+.book-price {
+    color: #198754;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.card-title {
+    font-weight: 600;
+}
+
+/* Filter Box */
+
+.filter-box {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Details Page */
+
+.detail-image {
+    width: 100%;
+    height: 450px;
+    object-fit: contain;
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.detail-placeholder {
+    height: 450px;
+    border-radius: 15px;
+}
+
+/* Footer */
+
+.footer {
+    background: var(--primary);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 576px) {
+
+    .hero-section {
+        padding: 15px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 32px;
+    }
+
+    .book-image,
+    .book-placeholder {
+        height: 190px;
+    }
+
+    .detail-image,
+    .detail-placeholder {
+        height: 300px;
+    }
+
+    .card-title {
+        font-size: 16px;
+    }
+
+    .book-price {
+        font-size: 18px;
+    }
+}
+
+/* Authentication */
+
+.auth-card {
+    max-width: 480px;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.auth-card input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 7px;
+    margin-top: 5px;
+}
+
+.auth-card label {
+    font-weight: 600;
+}
+
+.auth-card .helptext {
+    font-size: 12px;
+    color: #777;
+}
+
+.auth-card .errorlist {
+    color: #dc3545;
+}
+
+/* Shopping Cart */
+
+.cart-item {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.cart-image {
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+}
+
+.order-summary {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+/* Checkout */
+
+.checkout-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+}
+
+.checkout-card .form-control {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.payment-option {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px 20px 20px 40px;
+    background: #f8f9fa;
+}
+
+/* Order Success */
+
+.success-card {
+    max-width: 750px;
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+/* Invoice Print */
+
+@media print {
+
+    .main-navbar,
+    .footer,
+    .no-print,
+    .alert {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .card {
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .container {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+/* Customer Profile */
+
+.profile-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.profile-card label {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.profile-card input {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* Review Card */
+
+.review-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+/* Interactive Star Rating */
+
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.star-rating input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.star-rating label {
+    font-size: 38px;
+    color: #cccccc;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #ffc107;
+}
+
+.star-rating input:focus-visible + label {
+    outline: 2px solid #14213d;
+    border-radius: 4px;
+}
+/* Sales Dashboard */
+
+.dashboard-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px 15px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-card i {
+    font-size: 32px;
+}
+
+.dashboard-card p {
+    color: #6c757d;
+    font-size: 14px;
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+.dashboard-card h3 {
+    font-weight: 700;
+    color: #14213d;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-panel {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    height: 100%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+}
+
+.dashboard-panel h4 {
+    font-weight: 600;
+    color: #14213d;
+}
+
+.chart-container {
+    position: relative;
+    height: 320px;
+    width: 100%;
+}
+
+.dashboard-panel table th {
+    white-space: nowrap;
+}
+
+.dashboard-panel table td {
+    vertical-align: middle;
+}

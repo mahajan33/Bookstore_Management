@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout | BookNest{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+
+    <h2 class="section-title mb-4">
+        Checkout
+    </h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+
+                <div class="card checkout-card p-4">
+
+                    <h4 class="mb-4">
+                        Shipping Information
+                    </h4>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               name="full_name"
+                               class="form-control"
+                               value="{{ user.get_full_name }}"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Mobile Number
+                        </label>
+
+                        <input type="tel"
+                               name="phone"
+                               class="form-control"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               value="{{ user.email }}"
+                               readonly>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Complete Shipping Address
+                        </label>
+
+                        <textarea name="shipping_address"
+                                  class="form-control"
+                                  rows="5"
+                                  placeholder="House No, Street, City, State, PIN Code"
+                                  required></textarea>
+
+                    </div>
+
+                </div>
+
+               <div class="card checkout-card p-4 mt-4">
+
+    <h4 class="mb-3">
+        Payment Method
+    </h4>
+
+    <!-- Cash on Delivery -->
+
+    <div class="form-check payment-option mb-4">
+
+        <input type="radio"
+               class="form-check-input"
+               name="payment_method"
+               id="cod"
+               value="COD"
+               checked>
+
+        <label class="form-check-label" for="cod">
+
+            <i class="bi bi-cash-stack"></i>
+
+            Cash on Delivery
+
+        </label>
+
+        <p class="text-muted mt-2 mb-0">
+            Pay when your order is delivered.
+        </p>
+
+    </div>
+
+    <!-- Stripe Online Payment -->
+
+    <div class="form-check payment-option">
+
+        <input type="radio"
+               class="form-check-input"
+               name="payment_method"
+               id="stripe"
+               value="STRIPE">
+
+        <label class="form-check-label" for="stripe">
+
+            <i class="bi bi-credit-card"></i>
+
+            Online Payment (Stripe)
+
+        </label>
+
+        <p class="text-muted mt-2 mb-0">
+            Pay securely using Debit or Credit Card.
+        </p>
+
+        <small class="text-success">
+            Test Payment - No real money deducted.
+        </small>
+
+    </div>
+
+</div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card order-summary p-4">
+
+                    <h4>Order Summary</h4>
+
+                    <hr>
+
+                    {% for item in items %}
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <div>
+                            {{ item.book.title }}
+
+                            <small class="text-muted">
+                                x {{ item.quantity }}
+                            </small>
+                        </div>
+
+                        <strong>
+                            ₹{{ item.get_total }}
+                        </strong>
+
+                    </div>
+
+                    {% endfor %}
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+
+                        <span>Delivery</span>
+
+                        <span class="text-success">
+                            Free
+                        </span>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+
+                        <h5>Total</h5>
+
+                        <h5 class="text-success">
+                            ₹{{ total }}
+                        </h5>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-warning btn-lg w-100 mt-3">
+
+                        Place Order
+
+                    </button>
+
+                    <a href="{% url 'books:cart' %}"
+                       class="btn btn-outline-dark w-100 mt-2">
+
+                        Back to Cart
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

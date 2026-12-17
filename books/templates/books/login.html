@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | BookNest{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+
+    <div class="card auth-card p-4 mx-auto">
+
+        <h2 class="text-center mb-4">
+            Customer Login
+        </h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            {% if next %}
+                <input type="hidden"
+                       name="next"
+                       value="{{ next }}">
+            {% endif %}
+
+            <button class="btn btn-dark w-100">
+                Login
+            </button>
+
+        </form>
+        <div class="text-center mt-3">
+
+    <a href="{% url 'books:password_reset' %}"
+       class="text-decoration-none">
+
+        Forgot Password?
+
+    </a>
+
+</div>
+
+        <p class="text-center mt-3">
+            New Customer?
+
+            <a href="{% url 'books:register' %}">
+                Create Account
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

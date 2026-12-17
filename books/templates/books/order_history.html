@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders | BookNest{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+
+    <h2 class="section-title mb-4">
+
+        <i class="bi bi-box-seam"></i>
+        My Orders
+
+    </h2>
+
+    <div class="card p-3 border-0 shadow-sm">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Order Date</th>
+                        <th>Amount</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for order in orders %}
+
+                    <tr>
+
+                        <td>{{ order.order_id }}</td>
+
+                        <td>
+                            {{ order.created_at|date:"d M Y" }}
+                        </td>
+
+                        <td>₹{{ order.total_amount }}</td>
+
+                        <td>
+                            {{ order.get_payment_status_display }}
+                        </td>
+
+                        <td>
+
+                            <span class="badge
+                                {% if order.order_status == 'delivered' %}
+                                    bg-success
+                                {% elif order.order_status == 'cancelled' %}
+                                    bg-danger
+                                {% else %}
+                                    bg-warning text-dark
+                                {% endif %}">
+
+                                {{ order.get_order_status_display }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a href="{% url 'books:order_detail' order.order_id %}"
+                               class="btn btn-outline-dark btn-sm">
+
+                                View Details
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="6"
+                            class="text-center py-5">
+
+                            No orders found.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

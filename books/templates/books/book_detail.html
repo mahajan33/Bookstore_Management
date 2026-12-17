@@ -1,0 +1,294 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ book.title }} | BookNest{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+
+    <div class="row g-5">
+
+        <!-- Book Image -->
+        <div class="col-md-5">
+
+            {% if book.image %}
+
+                <img src="{{ book.image.url }}"
+                     class="detail-image"
+                     alt="{{ book.title }}">
+
+            {% else %}
+
+                <div class="book-placeholder detail-placeholder">
+                    <i class="bi bi-book"></i>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Book Information -->
+        <div class="col-md-7">
+
+            <span class="badge bg-secondary">
+                {{ book.genre.name }}
+            </span>
+
+            <h1 class="fw-bold mt-3">
+                {{ book.title }}
+            </h1>
+
+            <h5 class="text-muted">
+                By {{ book.author.name }}
+            </h5>
+
+            <p class="mt-3">
+
+                <i class="bi bi-star-fill text-warning"></i>
+
+                {{ book.average_rating }}
+
+                ({{ book.total_reviews }} Reviews)
+
+            </p>
+
+            <h2 class="book-price">
+
+                ₹{{ book.get_discount_price }}
+
+                {% if book.discount_price != None %}
+
+                <del class="text-muted fs-5">
+                    ₹{{ book.price }}
+                </del>
+
+                {% endif %}
+
+            </h2>
+<form method="POST"
+      action="{% url 'books:create_checkout_session' book.id %}">
+
+    {% csrf_token %}
+
+    <button type="submit"
+            class="btn btn-success btn-lg">
+
+        <i class="bi bi-credit-card"></i>
+        Buy Now - ₹{{ book.price }}
+
+    </button>
+
+</form>
+    {% csrf_token %}
+
+    <button type="submit"
+            class="btn btn-success btn-lg">
+
+        <i class="bi bi-credit-card"></i>
+        Buy Now - ₹{{ book.price }}
+
+    </button>
+
+</form>
+
+            <p class="mt-4">
+                {{ book.description|linebreaksbr }}
+            </p>
+
+            <hr>
+
+            <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+
+            <p><strong>Publisher:</strong> {{ book.publisher }}</p>
+
+            <p><strong>Pages:</strong> {{ book.pages }}</p>
+
+            <p>
+                <strong>Stock:</strong>
+                {{ book.stock }} available
+            </p>
+
+            {% if book.stock > 0 %}
+
+    <form method="POST"
+          action="{% url 'books:add_to_cart' book.id %}"
+          class="d-inline">
+
+        {% csrf_token %}
+
+        <button type="submit"
+                class="btn btn-warning btn-lg">
+
+            <i class="bi bi-cart-plus"></i>
+            Add to Cart
+
+        </button>
+
+    </form>
+
+{% else %}
+
+    <button class="btn btn-secondary btn-lg" disabled>
+
+        Out of Stock
+
+    </button>
+
+{% endif %}
+
+<!-- Wishlist Button -->
+
+<form method="POST"
+      action="{% url 'books:add_to_wishlist' book.id %}"
+      class="d-inline">
+
+    {% csrf_token %}
+
+    <button type="submit"
+            class="btn btn-outline-danger btn-lg">
+
+        <i class="bi bi-heart"></i>
+        Wishlist
+
+    </button>
+
+</form>
+
+        </div>
+
+    </div>
+
+    <!-- Reviews -->
+    <section class="mt-5">
+
+        <h2 class="section-title">Customer Reviews</h2>
+        {% if user.is_authenticated %}
+
+<div class="card review-card p-4 my-4">
+
+    <h4>Write a Review</h4>
+
+    <form method="POST"
+          action="{% url 'books:add_review' book.id %}">
+
+        {% csrf_token %}
+
+        <label class="form-label mt-3">
+            Select Rating
+        </label>
+
+        <div class="star-rating">
+
+            <input type="radio" id="star5"
+                   name="rating" value="5" required>
+            <label for="star5" title="5 stars">★</label>
+
+            <input type="radio" id="star4"
+                   name="rating" value="4">
+            <label for="star4" title="4 stars">★</label>
+
+            <input type="radio" id="star3"
+                   name="rating" value="3">
+            <label for="star3" title="3 stars">★</label>
+
+            <input type="radio" id="star2"
+                   name="rating" value="2">
+            <label for="star2" title="2 stars">★</label>
+
+            <input type="radio" id="star1"
+                   name="rating" value="1">
+            <label for="star1" title="1 star">★</label>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Your Review
+            </label>
+
+            <textarea name="comment"
+                      class="form-control"
+                      rows="4"
+                      maxlength="2000"
+                      placeholder="Share your experience..."
+                      required></textarea>
+
+        </div>
+
+        <button class="btn btn-dark">
+
+            Submit Review
+
+        </button>
+
+    </form>
+
+</div>
+
+{% else %}
+
+<p class="mt-3">
+
+    <a href="{% url 'books:login' %}">
+        Login
+    </a>
+
+    to write a review.
+
+</p>
+
+{% endif %}
+
+        {% for review in reviews %}
+
+        <div class="card p-3 my-3">
+
+            <h6>{{ review.user.username }}</h6>
+
+            <p class="text-warning">
+                ★ {{ review.rating }}/5
+            </p>
+
+            <p>{{ review.comment }}</p>
+
+        </div>
+
+        {% empty %}
+
+        <p class="text-muted">
+            No reviews yet.
+        </p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Related Books -->
+    <section class="mt-5">
+
+        <h2 class="section-title">Related Books</h2>
+
+        <div class="row g-4 mt-2">
+
+            {% for book in related_books %}
+
+            <div class="col-6 col-md-3">
+
+                {% include 'books/book_card.html' %}
+
+            </div>
+
+            {% empty %}
+
+            <p>No related books available.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+
+{% block title %}All Books | BookNest{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+
+    <h1 class="section-title mb-4">Explore All Books</h1>
+
+    <!-- Search and Filters -->
+    <form method="GET" class="filter-box p-4 mb-4">
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+
+                <label class="form-label">Search Books</label>
+
+                <input type="text"
+                       name="q"
+                       class="form-control"
+                       placeholder="Book, author or ISBN"
+                       value="{{ search }}">
+
+            </div>
+
+            <div class="col-md-3">
+
+                <label class="form-label">Category</label>
+
+                <select name="genre" class="form-select">
+
+                    <option value="">All Categories</option>
+
+                    {% for genre in genres %}
+
+                    <option value="{{ genre.slug }}"
+                        {% if selected_genre == genre.slug %}
+                            selected
+                        {% endif %}>
+
+                        {{ genre.name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <label class="form-label">Sort By</label>
+
+                <select name="sort" class="form-select">
+
+                    <option value="">Latest Books</option>
+
+                    <option value="price_low"
+                        {% if selected_sort == 'price_low' %}
+                            selected
+                        {% endif %}>
+                        Price: Low to High
+                    </option>
+
+                    <option value="price_high"
+                        {% if selected_sort == 'price_high' %}
+                            selected
+                        {% endif %}>
+                        Price: High to Low
+                    </option>
+
+                    <option value="rating"
+                        {% if selected_sort == 'rating' %}
+                            selected
+                        {% endif %}>
+                        Top Rated
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+
+                <button class="btn btn-dark w-100">
+                    Apply Filters
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <!-- Books -->
+    <div class="row g-4">
+
+        {% for book in books %}
+
+        <div class="col-6 col-md-4 col-lg-3">
+
+            {% include 'books/book_card.html' %}
+
+        </div>
+
+        {% empty %}
+
+        <div class="text-center py-5">
+
+            <i class="bi bi-search display-4"></i>
+
+            <h3 class="mt-3">No Books Found</h3>
+
+            <a href="{% url 'books:book_list' %}"
+               class="btn btn-dark mt-3">
+                Clear Filters
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+
+    <nav class="mt-5">
+
+        <ul class="pagination justify-content-center">
+
+            {% if page_obj.has_previous %}
+
+            <li class="page-item">
+
+                <a class="page-link"
+                   href="?page={{ page_obj.previous_page_number }}&q={{ search|urlencode }}&genre={{ selected_genre|urlencode }}&sort={{ selected_sort|urlencode }}">
+                    Previous
+                </a>
+
+            </li>
+
+            {% endif %}
+
+            <li class="page-item active">
+
+                <span class="page-link">
+                    {{ page_obj.number }}
+                    of {{ page_obj.paginator.num_pages }}
+                </span>
+
+            </li>
+
+            {% if page_obj.has_next %}
+
+            <li class="page-item">
+
+                <a class="page-link"
+                   href="?page={{ page_obj.next_page_number }}&q={{ search|urlencode }}&genre={{ selected_genre|urlencode }}&sort={{ selected_sort|urlencode }}">
+                    Next
+                </a>
+
+            </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
